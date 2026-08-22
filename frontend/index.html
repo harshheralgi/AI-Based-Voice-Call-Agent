@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VAI Voice AI Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ============ HEADER ============ -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-name">VAI</span>
+          <span class="brand-sub">Voice AI Assistant</span>
+        </div>
+      </div>
+      <div class="status-badge" id="statusBadge" data-state="ready">
+        <span class="status-dot"></span>
+        <span class="status-label" id="statusLabel">Ready</span>
+      </div>
+    </header>
+
+    <main class="layout">
+
+      <!-- ============ HERO / CALL PANEL ============ -->
+      <section class="panel hero-panel">
+        <div class="hero-top">
+          <div class="timer" id="timer" aria-label="call duration">00:00</div>
+          <div class="call-caption" id="callCaption">Press start to begin your support call</div>
+        </div>
+
+        <div class="orb-wrap">
+          <div class="orb" id="orb" data-state="idle">
+            <span class="orb-ring r1"></span>
+            <span class="orb-ring r2"></span>
+            <span class="orb-core"></span>
+          </div>
+        </div>
+
+        <button class="call-btn" id="callBtn" data-state="start">
+          <span class="call-btn-icon" id="callBtnIcon" aria-hidden="true"></span>
+          <span id="callBtnLabel">Start Call</span>
+        </button>
+
+        <div class="transcript" id="transcript" aria-live="polite">
+          <div class="transcript-empty" id="transcriptEmpty">
+            Your conversation will appear here once the call connects.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SIDE PANELS ============ -->
+      <aside class="side-col">
+
+        <section class="panel data-panel">
+          <div class="panel-head">
+            <h2>Live Seeded Orders</h2>
+            <button class="mini-btn" id="refreshOrders" title="Refresh">↻</button>
+          </div>
+          <div class="table-wrap">
+            <table id="ordersTable">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Status</th>
+                  <th>ETA</th>
+                </tr>
+              </thead>
+              <tbody id="ordersBody">
+                <tr><td colspan="4" class="table-empty">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel data-panel">
+          <div class="panel-head">
+            <h2>Live Feedback Log</h2>
+            <button class="mini-btn" id="refreshFeedback" title="Refresh">↻</button>
+          </div>
+          <div class="table-wrap">
+            <table id="feedbackTable">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Rating</th>
+                  <th>Sentiment</th>
+                  <th>Feedback</th>
+                </tr>
+              </thead>
+              <tbody id="feedbackBody">
+                <tr><td colspan="4" class="table-empty">No feedback logged yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </aside>
+    </main>
+
+    <footer class="foot-note">
+      VAI Voice AI · Gemini / Groq · Supabase · edge-tts &nbsp;—&nbsp; demo build
+    </footer>
+  </div>
+
+  <audio id="agentAudio" preload="none"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
